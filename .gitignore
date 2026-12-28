@@ -7,3 +7,5 @@ data/
 tmp/
 .DS_Store
 *.pyc
+node_modules/
+.ruff_cache/

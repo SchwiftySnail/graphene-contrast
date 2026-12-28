@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FlakeLab · Graphene layer study</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="./"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M2 24L20 15L38 24L20 33Z" fill="#077768"/><path d="M2 18L20 9L38 18L20 27Z" fill="#87cabc" stroke="#faf9f4" stroke-width="2"/><path d="M2 12L20 3L38 12L20 21Z" fill="#153934" stroke="#faf9f4" stroke-width="2"/></svg>FlakeLab</a>
+<nav><a href="#results">Results</a><a href="paper.pdf">Paper <span>↗</span></a><a href="https://github.com/SchwiftySnail/graphene-contrast">GitHub <span>↗</span></a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Optical microscopy &nbsp; / &nbsp; Graphene</div><h1>How many layers?</h1>
+<p>Change the image and see whether two models still agree on the thickness of the same flake.</p></div>
+<button id="open" class="dark">↑ &nbsp; Import image &amp; mask</button></div>
+<div id="error" role="alert"></div>
+<section class="bench" aria-label="Interactive microscope">
+<div class="scope">
+<div class="tools"><select id="sample" aria-label="Microscope image"><option>Loading examples…</option></select><button id="zoom" aria-pressed="false">Full image</button></div>
+<div class="field"><canvas id="photo" aria-label="Graphene flake and sampled background"></canvas><div id="loading" role="status">Loading micrograph…</div><span id="scale"></span></div>
+<div class="legend"><span><i></i>Flake</span><span><i></i>Substrate band</span><label><input id="overlay" type="checkbox" checked> Overlay</label></div>
+</div>
+<div class="controls">
+<div class="line"><h2>Imaging conditions</h2><button id="reset">↺ &nbsp; Reset</button></div>
+<div class="segments" role="group" aria-label="Choose one change"><button data-mode="brightness" aria-pressed="true">Brightness</button><button data-mode="noise" aria-pressed="false">Noise</button><button data-mode="blur" aria-pressed="false">Blur</button></div>
+<div class="line"><label id="levelLabel" for="level">Brightness</label><output id="value" for="level">100%</output></div>
+<input id="level" type="range" min="0" max="4" value="2" step="1"><div class="ticks" id="ticks"></div>
+<div class="line predictions"><h2>Layer estimates</h2><span class="ref" id="ref"></span></div>
+<table aria-live="polite"><thead><tr><th>Model input</th><th>Original</th><th>Current</th></tr></thead><tbody>
+<tr><th><i class="colour"></i>Raw colour</th><td id="raw0"></td><td id="raw"></td></tr>
+<tr><th><i class="contrast"></i>Local contrast</th><td id="relative0"></td><td id="relative"></td></tr></tbody></table>
+<p id="note" aria-live="polite"></p>
+</div></section>
+<details><summary>Inspect pixel measurements</summary><div class="inside"><p id="count"></p><div id="features"></div>
+<p>Contrast is the difference between the background and the flake, divided by the background. The band lies 3 to 10 pixels outside the outline. Check that it covers bare substrate. Nearby flakes can distort the estimate.</p><div id="downloads"></div></div></details>
+<section id="results"><div class="eyebrow">Held-out results &nbsp; / &nbsp; GrapheneM</div>
+<h2>What changed across the test set?</h2>
+<p id="explain"></p>
+<div class="plots"><figure><figcaption>Balanced accuracy</figcaption><div id="accuracy"></div></figure><figure><figcaption>Predictions that changed</figcaption><div id="flips"></div></figure></div>
+<p>Balanced accuracy gives each layer count equal weight. A prediction can stay the same and still be wrong. Noise results average ten trials per image. These are digital changes to existing photographs. A new microscope setup needs its own validation.</p>
+<a href="results/summary.csv" download>Download results ↓</a> &nbsp; &nbsp; <a href="paper.pdf">Read the study ↗</a></section>
+<footer>Images and annotations adapted from <a href="https://doi.org/10.5281/zenodo.15765514">Uslu et al. (2025)</a> · <a href="assets/MaskTerial-LICENSE.txt">MIT licence</a> · Undergraduate study with AI assistance</footer></main>
+<dialog id="importer"><form id="files">
+<div class="line"><h2>Try your own flake</h2><button type="button" id="close" aria-label="Close">✕</button></div>
+<p>Select one optical image and a mask of the same size. White marks one flake. Everything else must be black. Both files stay on this device.</p>
+<label>Microscope image · PNG or JPEG<input type="file" accept="image/png,image/jpeg" id="imageFile" required></label>
+<label>Binary mask · PNG<input type="file" accept="image/png" id="maskFile" required></label>
+<p>Up to 5 million pixels. The model assumes one to four layers of graphene. Predictions on new images are exploratory.</p>
+<p id="problem" role="alert"></p><button class="dark" id="analyse">Analyse locally</button></form></dialog>
+<script type="module" src="app.js"></script></body></html>

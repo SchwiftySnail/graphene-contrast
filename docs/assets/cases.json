@@ -1,0 +1,47 @@
+[
+  {
+    "id": 540,
+    "number": 22,
+    "stem": "test-540",
+    "label": 2,
+    "seed": 221,
+    "pixels": 4118,
+    "band": 3600
+  },
+  {
+    "id": 231,
+    "number": 275,
+    "stem": "test-231",
+    "label": 3,
+    "seed": 2751,
+    "pixels": 143821,
+    "band": 24669
+  },
+  {
+    "id": 38,
+    "number": 334,
+    "stem": "test-38",
+    "label": 2,
+    "seed": 3341,
+    "pixels": 2718,
+    "band": 2847
+  },
+  {
+    "id": 419,
+    "number": 263,
+    "stem": "test-419",
+    "label": 1,
+    "seed": 2631,
+    "pixels": 8267,
+    "band": 6024
+  },
+  {
+    "id": 47,
+    "number": 338,
+    "stem": "test-47",
+    "label": 4,
+    "seed": 3381,
+    "pixels": 53444,
+    "band": 11281
+  }
+]
