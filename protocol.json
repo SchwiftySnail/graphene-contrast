@@ -1,0 +1,14 @@
+{
+  "dataset": "10.5281/zenodo.15765514 Real_GrapheneM.zip",
+  "split": "as supplied, RLE 300, exclude empty masks and bands below 100 pixels or with a zero median channel",
+  "measure": "mean flake RGB versus (median substrate - mean flake) / median substrate, square annulus 3 to 10 pixels",
+  "model": "StandardScaler, LogisticRegression balanced weights C=1 max_iter=2000, no hyperparameter search",
+  "brightness": [0.6, 0.8, 1.2, 1.4],
+  "blur": [0.5, 1, 2],
+  "noise": [2, 5, 10],
+  "seeds": "ten per test image, 10 times COCO image ID plus 1 through 10",
+  "primary": "mean recall of the four classes, contrast minus colour in percentage points",
+  "secondary": "change in balanced accuracy from baseline, mean per-flake flip rate, per-class recall, repeat-averaged within flake",
+  "uncertainty": "paired percentile interval from 2000 whole test-run draws with replacement, seed 714, omit draws lacking one of the four classes",
+  "selection": "For illustration choose a large correctly classified original showing a colour-only error when dimmed, plus a contrast failure under blur if available. Include a representative original for each layer."
+}

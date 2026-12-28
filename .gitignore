@@ -1,0 +1,9 @@
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+.ipynb_checkpoints/
+data/
+tmp/
+.DS_Store
+*.pyc
