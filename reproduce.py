@@ -1,4 +1,4 @@
-"""Rebuild the released study and paper from the archived data."""
+"""Reproduce the analysis and figures from the archived data."""
 
 import argparse
 from pathlib import Path
@@ -16,7 +16,6 @@ if __name__ == "__main__":
         ["examples.py"],
         ["figures.py"],
         ["-m", "pytest", "-q"],
-        ["paper.py"],
     ]:
         subprocess.run(
             [sys.executable, *step], cwd=Path(__file__).resolve().parent, check=True

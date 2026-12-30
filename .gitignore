@@ -5,6 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 data/
 tmp/
+/docs/paper.pdf
+/paper.py
 .DS_Store
 *.pyc
 node_modules/

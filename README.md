@@ -2,7 +2,7 @@
 
 **Can a model still count graphene layers when a microscope image gets darker, noisier or less sharp?**
 
-[Try the experiment](https://schwiftysnail.github.io/graphene-contrast/#test-540) · [Read the four-page report](docs/paper.pdf) · [Inspect the results](docs/results/summary.csv)
+[Try the experiment](https://schwiftysnail.github.io/graphene-contrast/#test-540) · [Inspect the results](docs/results/summary.csv)
 
 Start with test 540, a region labelled as two layers. Move brightness from 100% to 60%. The model using raw colour switches from two to four layers. The model comparing the flake with its surroundings stays at two. Switch to test 38 and add two pixels of blur to see where contrast fails.
 
@@ -52,9 +52,9 @@ python reproduce.py --download
 python tests/notebooks.py
 ```
 
-The first rebuild retrieves the 815 MB [Real_GrapheneM.zip archive](https://zenodo.org/records/15765514/files/Real_GrapheneM.zip) and checks its Zenodo MD5. You can also place that file in `data/` and omit `--download`. The script rebuilds the tables, example images, trained models, figures and PDF. The [experiment settings](protocol.json) were recorded before scoring.
+The first rebuild retrieves the 815 MB [Real_GrapheneM.zip archive](https://zenodo.org/records/15765514/files/Real_GrapheneM.zip) and checks its Zenodo MD5. You can also place that file in `data/` and omit `--download`. The script rebuilds the tables, example images, trained models and figures. The [experiment settings](protocol.json) were recorded before scoring.
 
-The [dataset guide](https://github.com/Jaluus/MaskTerial/blob/main/DATASETS.md) and [paper, Table 1](https://doi.org/10.1039/D5DD00156K) reverse the number of training and test images. The downloaded files put 325 in training and 357 in testing. The [inventory](docs/results/inventory.csv) preserves the archive split, records anonymised run IDs and includes images with no eligible masks. The audit checks for repeated filenames, duplicate image bytes, shared run names and missing annotation matches.
+The [dataset guide](https://github.com/Jaluus/MaskTerial/blob/main/DATASETS.md) and [Table 1 of the MaskTerial study](https://doi.org/10.1039/D5DD00156K) reverse the number of training and test images. The downloaded files put 325 in training and 357 in testing. The [inventory](docs/results/inventory.csv) preserves the archive split, records anonymised run IDs and includes images with no eligible masks. The audit checks for repeated filenames, duplicate image bytes, shared run names and missing annotation matches.
 
 ### Explore a local image
 
@@ -81,4 +81,4 @@ For the last command, keep the local server running and have Chrome installed. T
 
 Uslu, J.-L., Nekrasov, A., Hermans, A., Beschoten, B., Leibe, B., Waldecker, L. and Stampfer, C. (2025) [Datasets from “MaskTerial: A Foundation Model for Automated 2D Material Flake Detection”](https://doi.org/10.5281/zenodo.15765514). Version 1. Zenodo. The [MIT notice](docs/assets/MaskTerial-LICENSE.txt) accompanies the supplied examples. JPEGs were decoded to PNG, masks were exported and illustrative crops were overlaid or dimmed.
 
-This is an independent undergraduate project. The student selected the question, comparison scope and deliverables. OpenAI Codex implemented and ran the analysis, built the app and drafted the paper and documentation. The original researchers supplied the images and annotations. The report has not been peer reviewed.
+This is an independent undergraduate project. The student selected the question, comparison scope and deliverables. OpenAI Codex implemented and ran the analysis, built the app and wrote the documentation. The original researchers supplied the images and annotations.
